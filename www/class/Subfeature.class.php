@@ -42,14 +42,15 @@ class Subfeature
     private function initTemplate()
     {
         $data_pagetitle = "ACCESS BASIC - SUBFEATURE";
+        $id = isset($_GET['id']) ? (int)$_GET['id'] : 0; // numeric only: the id ends up unquoted in SQL
         $data_validSession = $this->sessionController->isSessionValid();
         $data_name = $this->sessionController->getName();
         $data_isAdmin = $this->sessionController->getIsAdmin();
-        $data_subfeatures = $this->featureController->getSubfeatureInfo($_GET['id']);
-        $data_discussion = $this->discussionController->getSubfeatureDiscussion($_GET['id']);
-        $data_discussion_subthreads = $this->discussionController->getSubfeatureDiscussionThread($_GET['id']);
+        $data_subfeatures = $this->featureController->getSubfeatureInfo($id);
+        $data_discussion = $this->discussionController->getSubfeatureDiscussion($id);
+        $data_discussion_subthreads = $this->discussionController->getSubfeatureDiscussionThread($id);
         $data_isUser = $this->sessionController->isSessionValid();
-        $data_contentId = $_GET['id'];
+        $data_contentId = $id;
         $data_contentType = "subfeature";
         $data_comment_type = "plaintext";
 

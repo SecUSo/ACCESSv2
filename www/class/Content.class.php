@@ -65,7 +65,7 @@ class Content
         $data_discussion = $this->discussionController->getAuthDiscussion($this->contentId);
         $data_discussion_subthreads = $this->discussionController->getAuthDiscussionThread($this->contentId);
         $data_isUser = $this->sessionController->isSessionValid();
-        $data_contentId = $_GET['id'];
+        $data_contentId = $this->contentId;
         $data_contentType = "auth";
         $data_content = $this->authenticationFeatureController->getAuthContent($contentData[0]["name"]); //data for suggestion type 1
         $data_subfeature_descriptions = $this->featureController->getAllSubfeatureDescriptions();
@@ -228,7 +228,7 @@ class Content
     private
     function getParams()
     {
-        if (isset($_GET['id'])) $this->contentId = $_GET["id"];
+        if (isset($_GET["id"])) $this->contentId = (int)$_GET["id"];
     }
 
     private

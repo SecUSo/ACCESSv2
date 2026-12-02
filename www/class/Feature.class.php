@@ -42,16 +42,17 @@ class Feature
     private function initTemplate()
     {
         $data_pagetitle = "ACCESS BASIC - FEATURE";
+        $id = isset($_GET['id']) ? (int)$_GET['id'] : 0; // numeric only: the id ends up unquoted in SQL
         $data_validSession = $this->sessionController->isSessionValid();
         $data_name = $this->sessionController->getName();
         $data_isAdmin = $this->sessionController->getIsAdmin();
-        $data_features = $this->featureController->getFeatureInfo($_GET['id']);
-        $data_ahpMatrix = $this->featureController->getAHPMatrixByFeatureId($_GET['id']);
+        $data_features = $this->featureController->getFeatureInfo($id);
+        $data_ahpMatrix = $this->featureController->getAHPMatrixByFeatureId($id);
         $data_ahpMatrixCaptions = $this->featureController->getAHPMatrixCaptions();
-        $data_discussion = $this->discussionController->getFeatureDiscussion($_GET['id']);
-        $data_discussion_subthreads = $this->discussionController->getFeatureDiscussionThread($_GET['id']);
+        $data_discussion = $this->discussionController->getFeatureDiscussion($id);
+        $data_discussion_subthreads = $this->discussionController->getFeatureDiscussionThread($id);
         $data_isUser = $this->sessionController->isSessionValid();
-        $data_contentId = $_GET['id'];
+        $data_contentId = $id;
         $data_contentType = "feature";
         $data_comment_type = "plaintext";
 
