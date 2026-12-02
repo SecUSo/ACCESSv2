@@ -1,0 +1,3 @@
+# database dumps contain personal data
+*.sql
+*.sql.gz
