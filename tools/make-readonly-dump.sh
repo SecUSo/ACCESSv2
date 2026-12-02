@@ -6,8 +6,10 @@
 # The input is loaded into a temporary MariaDB container, cleaned there and dumped again:
 #  - DEFINER clauses and the old database name `secuso-access` are removed (they break the
 #    import into a database with another name or without the original DB account)
-#  - personal data the read-only instance does not need is removed: e-mail addresses,
-#    password hashes, session IPs and invite codes (names stay, they are shown in discussions)
+#  - everything personal the public pages do not show is removed: e-mail addresses,
+#    password hashes, session IPs, register dates, account status/admin flags, invite codes,
+#    accounts without discussion posts and the admin-only suggestion data
+#    (title, name and organization of post authors stay, they are shown at the posts)
 #  - at the end, the application user is restricted to SELECT
 #
 # Environment (optional):
@@ -35,7 +37,24 @@ zcat "$IN" \
     | docker exec -i "$NAME" mariadb -uroot "$APP_DB"
 
 docker exec -i "$NAME" mariadb -uroot "$APP_DB" <<'SQL'
-UPDATE users SET EMail = NULL, Password = NULL, Salt = '', SessionIpv4 = NULL;
+-- Suggestion working data: only read by the admin area (contains user ids and free text).
+-- suggestion_changelog stays, it is the public timeline on the scheme pages.
+DELETE FROM auth_suggestions;
+DELETE FROM auth_suggestions_classification;
+DELETE FROM auth_suggestions_new_classes;
+DELETE FROM auth_suggestions_subfeatures;
+DELETE FROM classification_suggestion;
+DELETE FROM classification_suggestion_values;
+DELETE FROM subfeature_suggestion;
+
+-- Accounts: only authors of discussion posts are shown (title, name, organization).
+DELETE FROM users WHERE Id NOT IN (
+    SELECT post_authorid FROM discuss_auth UNION SELECT post_authorid FROM discuss_feature
+    UNION SELECT post_authorid FROM discuss_subfeature UNION SELECT post_authorid FROM discuss_thread_auth
+    UNION SELECT post_authorid FROM discuss_thread_feature UNION SELECT post_authorid FROM discuss_thread_subfeature);
+UPDATE users SET EMail = NULL, Password = NULL, Salt = '', SessionIpv4 = NULL,
+    RegisterDate = NULL, AccountStatus = 'disabled', IsAdmin = 0;
+
 DELETE FROM invite_codes;
 SQL
 
