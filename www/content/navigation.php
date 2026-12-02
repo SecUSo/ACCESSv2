@@ -89,11 +89,7 @@
                         </li>
                     </ul>
                     <? /* END FOR LOGGED IN USER*/ ?>
-                <? } else { ?>
-                    <ul class="nav navbar-nav navbar-right">
-                        <li><a href="?Login">Login/Register</a></li>
-                    </ul>
-                <? }; ?>
+                <? }; /* Login/Register link removed: login is disabled in the read-only instance */ ?>
             </div>
         </div>
     </nav>

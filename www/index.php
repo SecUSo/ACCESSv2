@@ -28,16 +28,22 @@ spl_autoload_register(function ($class) {
     include 'class/' . $class . '.class.php';
 });
 
-$error_page = "ErrorPage";
+// Read-only public instance: only these pages can be requested. Login, registration,
+// discussion and admin functions are disabled.
+$public_pages = array(
+    "Index", "Content", "Feature", "Subfeature",
+    "DecisionMaking", "DecisionEvaluation", "DecisionFeedback",
+    "Imprint", "PrivacyPolicy"
+);
+
 $get_vars = array_keys($_GET);
 $init_class = (!empty ($get_vars[0])) ? $get_vars[0] : "Index";
 
-if (preg_match('/^[A-Za-z0-9_\-]+$/i', $init_class)) {
-    if (class_exists($init_class))
-        new $init_class;
-    else
-        new $error_page;
-} else
-    new $error_page;
+if (in_array($init_class, $public_pages, true)) {
+    new $init_class;
+} else {
+    http_response_code(404);
+    echo "Not found";
+}
 
 ?>

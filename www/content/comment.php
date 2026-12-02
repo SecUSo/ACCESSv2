@@ -234,7 +234,7 @@
 
 <? } else { ?>
     <div class="alert alert-info">
-        <a href="?Login">  Login / Register to take part in Discussion!</a>
+        This platform is read-only. The discussion is archived.
     </div>
     <hr>
 <?};?>
