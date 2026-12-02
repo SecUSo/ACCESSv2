@@ -1,4 +1,4 @@
-version: "3.3"
+version: "3.6"
 
 networks:
   traefik-public:
@@ -30,8 +30,11 @@ services:
       - MARIADB_USER=access
       - MARIADB_PASSWORD=
     volumes:
-      - access_db:/var/lib/mysql
+      # read-only instance: the DB lives in RAM and is re-imported from the dump on every start
+      # (build the dump with tools/make-readonly-dump.sh)
+      - type: tmpfs
+        target: /var/lib/mysql
+      - ./access-readonly.sql.gz:/docker-entrypoint-initdb.d/access.sql.gz:ro
     
 volumes:
-  access_db:
   access_html:
