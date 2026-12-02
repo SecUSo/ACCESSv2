@@ -46,9 +46,8 @@ class DecisionEvaluation
 		$this->decisionController = new DecisionController();
 		$this->getParams();
 
-        $this->decisionController->logFeatures($this->featureArray);
-        $this->decisionController->logSubfeaturesAnd($this->subfeatureArray);
-        $this->decisionController->logSubfeaturesOr($this->subfeatureOrArray);
+        // Usage logging disabled: the instance is read-only, and the log functions
+        // inserted request data into SQL without escaping.
 
 		$output = json_encode($this->decisionController->getDecisionResult($this->featureArray, $this->subfeatureArray, $this->subfeatureOrArray));
 		$output .= '#';
