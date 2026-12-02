@@ -198,13 +198,13 @@ $(".showResult").on("click", function() {
             },
             options: {
                 scales: {
-                    xAxes: [{
+                    x: {
                         ticks: {
                             autoSkip: false,
                             //maxRotation: 90,
                             //minRotation: 90
                         }
-                    }]
+                    }
                 }
             }
         });
@@ -285,13 +285,13 @@ $(".showResult").on("click", function() {
                 },
                 options: {
                     scales: {
-                        xAxes: [{
+                        x: {
                             ticks: {
                                 autoSkip: false,
                                 //maxRotation: 90,
                                 //minRotation: 90
                             }
-                        }]
+                        }
                     }
                 }
             });

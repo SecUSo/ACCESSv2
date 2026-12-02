@@ -41,13 +41,25 @@ class DatabaseConnection
         $this->password = DB_PASSWORD;
         $this->dbName = DB_DB;
 
+        // Since PHP 8.1 mysqli throws exceptions by default; this code expects false return values.
+        mysqli_report(MYSQLI_REPORT_OFF);
+
         $this->connection = mysqli_connect($this->hostName, $this->userName, $this->password, $this->dbName);
 
         if (mysqli_connect_errno()) {
             echo "Failed to connect to MySQL DB";
             //debug
             //echo "Failed to connect to MySQL: " . mysqli_connect_error();
+            return;
         }
+
+        // The tables are latin1 but hold UTF-8 bytes (written through a latin1 connection by
+        // MariaDB 5.5). Newer servers default to utf8mb4, which would garble all non-ASCII text.
+        mysqli_set_charset($this->connection, 'latin1');
+
+        // The queries were written for MariaDB 5.5 without strict mode (e.g. the user INSERT omits the
+        // NOT NULL column Salt). Newer servers enable STRICT_TRANS_TABLES by default, which rejects them.
+        mysqli_query($this->connection, "SET SESSION sql_mode = ''");
     }
 
     private function close()
